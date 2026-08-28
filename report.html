@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>BÁO CÁO ĐIỀU HÀNH - UBND Cấp Xã</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fff8f7",
+                        "secondary-container": "#fdd355",
+                        "on-primary-fixed-variant": "#93000b",
+                        "primary": "#91000a",
+                        "on-tertiary-container": "#bed9ff",
+                        "on-secondary-fixed": "#241a00",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#b91d1d",
+                        "on-secondary-container": "#735a00",
+                        "surface-container-low": "#fff0ee",
+                        "tertiary-container": "#0060a4",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#5b403d",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#d2e4ff",
+                        "outline-variant": "#e4beb9",
+                        "on-primary-fixed": "#410002",
+                        "surface-container": "#ffe9e6",
+                        "primary-fixed": "#ffdad6",
+                        "inverse-primary": "#ffb4ab",
+                        "surface": "#fff8f7",
+                        "inverse-on-surface": "#ffedea",
+                        "secondary": "#745b00",
+                        "background": "#fff8f7",
+                        "inverse-surface": "#3e2c2a",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00497e",
+                        "secondary-fixed-dim": "#ebc246",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "on-tertiary-fixed": "#001c37",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#00487d",
+                        "on-secondary-fixed-variant": "#584400",
+                        "surface-dim": "#f0d4d0",
+                        "outline": "#8f706c",
+                        "on-background": "#271816",
+                        "surface-container-high": "#ffe2de",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#b71c1c",
+                        "secondary-fixed": "#ffe08b",
+                        "on-surface": "#271816",
+                        "surface-container-highest": "#f9dcd8",
+                        "surface-variant": "#f9dcd8",
+                        "on-primary-container": "#ffcac4",
+                        "tertiary-fixed-dim": "#a0caff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack_sm": "8px",
+                        "gutter": "24px",
+                        "container_max_width": "1440px",
+                        "stack_md": "16px",
+                        "sidebar_width": "260px",
+                        "sidebar_collapsed": "72px",
+                        "margin_mobile": "16px",
+                        "header_height": "64px",
+                        "stack_lg": "24px",
+                        "margin_desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9dcd8;
+            /* surface-variant for contrast */
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e4beb9;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden text-on-surface">
+    <!-- SideNavBar -->
+    <aside
+        class="w-sidebar_width h-screen sticky top-0 left-0 bg-primary dark:bg-primary border-r border-outline-variant hidden md:flex flex-col h-full py-stack_lg px-stack_sm z-50">
+        <div class="flex items-center gap-3 px-4 mb-8">
+            <img class="w-10 h-10 rounded-full bg-white object-cover"
+                data-alt="A highly detailed official commune emblem, reflecting Vietnamese administrative authority. The emblem is rendered in a modern, scalable vector style, featuring deep red and bright gold colors. The image is clean, sharp, and suitable for a digital government dashboard interface."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC09NHLEi6MFCfe0FyDxTEUWUGkxsNiTAZBCoT4I6Mkk0GtlMX8P7eETFyLqWUv6b4OWH611b2ixAbDXgA-DJBh3qljrnR_FXgVJDYGrWUjq6U3MyOS79RDKhes21hqlQLIhV-ncCL3OAMC-2H3SN313ElLi72LSmuA2sfER_78QwEYAbKrjOBxFymcOkKOyckMzvW6rsvEjlnUnlyJ-YWmBcFnVL2J382RQriHvCL5eoVPYooBN6V8FA" />
+            <div>
+                <h1 class="font-headline-md text-headline-md font-bold text-on-primary">UBND Cấp Xã</h1>
+                <p class="font-label-sm text-label-sm text-on-primary/80">Hệ thống điều hành số</p>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./index.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                Tổng quan
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./calendar.html">
+                <span class="material-symbols-outlined">calendar_today</span>
+                Lịch công tác
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./kpi.html">
+                <span class="material-symbols-outlined">assignment</span>
+                KPI &amp; Công việc
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./feedback.html">
+                <span class="material-symbols-outlined">forum</span>
+                Phản ánh người dân
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./voting.html">
+                <span class="material-symbols-outlined">how_to_vote</span>
+                Biểu quyết
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-secondary font-semibold font-title-lg text-title-lg transition-all duration-150 whitespace-nowrap"
+                href="#">
+                <span class="material-symbols-outlined">analytics</span>
+                Báo cáo
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                Quản trị hệ thống
+            </a>
+        </nav>
+        <div class="mt-auto px-4">
+            <button
+                class="w-full flex items-center justify-center gap-2 bg-secondary-container text-on-secondary-container py-3 rounded-lg font-title-lg text-title-lg font-semibold hover:opacity-90 transition-all duration-150"
+                onclick="window.location.href='ai-agent.html'">
+                <span class="material-symbols-outlined">smart_toy</span>
+                Trợ lý AI
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden bg-surface">
+        <!-- TopNavBar -->
+        <header
+            class="h-header_height w-full sticky top-0 z-40 bg-surface dark:bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin_desktop transition-transform">
+            <div class="flex items-center gap-4">
+                <!-- Mobile Menu Button (Hidden on Desktop) -->
+                <button class="md:hidden text-primary hover:text-primary-container p-2 rounded-md">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="font-headline-sm text-headline-sm font-bold text-on-surface">Quản lý Hành chính Công</div>
+            </div>
+            <!-- Search Bar (on_left as per JSON, but putting it centrally for layout balance in this specific design context, though adhering to 'left' relative to actions) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input
+                    class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-body-md bg-surface-bright"
+                    placeholder="Tìm kiếm hồ sơ, công văn..." type="text" />
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low relative hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">smart_toy</span>
+                    </button>
+                </div>
+                <div
+                    class="flex items-center gap-3 pl-4 border-l border-outline-variant cursor-pointer hover:opacity-80 transition-opacity">
+                    <img class="w-9 h-9 rounded-full object-cover"
+                        data-alt="A professional headshot of a Vietnamese government official, late 40s, wearing a formal suit and tie. The portrait is well-lit with soft, neutral lighting, suitable for a digital profile avatar on an administrative dashboard. The background is a clean, solid light grey."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp-2qHV_Ytx1hYBqQ0heC7DvML7KbKYajP2YqTSd4AFMz2HuCrtx-tFjzUESE5VztQh8wZvb9wHG2AdkHpMfL3_29z4wn1GwgHoF1BpcoJAVOajK43uSWnqbCADarGKXKhTbHCQy0X7XEIpjyZIv1nshFFuq5Frfqzrw1J9q8yCWs8ryW7ZSvwj9VqiYDl7Vha06Uj24OsNjoIaNMQb7aWvx4m70UnrfccD4QsN9m-hDoKYBUncYAVBw" />
+                    <div class="hidden md:block text-right">
+                        <p class="font-label-md text-label-md text-primary font-bold">Nguyễn Văn A</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Chủ tịch UBND</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Dashboard Content -->
+        <main class="flex-1 overflow-y-auto p-margin_desktop bg-surface-container-lowest">
+            <div class="max-w-container_max_width mx-auto flex flex-col gap-6">
+                <!-- Page Header & Global Filters -->
+                <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+                    <div>
+                        <h1 class="font-display-lg text-display-lg text-primary mb-2">BÁO CÁO ĐIỀU HÀNH</h1>
+                        <p class="font-body-md text-on-surface-variant">Tổng hợp dữ liệu và đánh giá hiệu suất hoạt động
+                            tháng 8/2026.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select
+                            class="bg-surface border border-outline-variant text-on-surface text-sm rounded-lg focus:ring-primary focus:border-primary py-2 px-3">
+                            <option>Tháng 8 / 2026</option>
+                            <option>Tháng 7 / 2026</option>
+                            <option>Tháng 6 / 2026</option>
+                        </select>
+                        <select
+                            class="bg-surface border border-outline-variant text-on-surface text-sm rounded-lg focus:ring-primary focus:border-primary py-2 px-3">
+                            <option>Tất cả đơn vị</option>
+                            <option>Địa chính - Xây dựng</option>
+                            <option>Tư pháp - Hộ tịch</option>
+                        </select>
+                        <select
+                            class="bg-surface border border-outline-variant text-on-surface text-sm rounded-lg focus:ring-primary focus:border-primary py-2 px-3">
+                            <option>Tất cả lĩnh vực</option>
+                            <option>Trật tự đô thị</option>
+                            <option>An ninh</option>
+                        </select>
+                        <div class="flex gap-2 ml-2">
+                            <button
+                                class="bg-surface border border-primary text-primary hover:bg-primary-container hover:text-on-primary transition-colors py-2 px-4 rounded-lg font-label-md text-sm flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> Xuất PDF
+                            </button>
+                            <button
+                                class="bg-surface border border-primary text-primary hover:bg-primary-container hover:text-on-primary transition-colors py-2 px-4 rounded-lg font-label-md text-sm flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">table_view</span> Xuất Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sub Navigation -->
+                <div class="border-b border-outline-variant">
+                    <nav class="flex gap-6">
+                        <button
+                            class="pb-3 border-b-2 border-primary text-primary font-title-lg text-sm font-semibold">Tổng
+                            quan</button>
+                        <button
+                            class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors font-title-lg text-sm">Công
+                            việc</button>
+                        <button
+                            class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors font-title-lg text-sm">KPI</button>
+                        <button
+                            class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors font-title-lg text-sm">Phản
+                            ánh</button>
+                        <button
+                            class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-colors font-title-lg text-sm">Biểu
+                            quyết</button>
+                    </nav>
+                </div>
+                <!-- Top Metric Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Metric 1 -->
+                    <div
+                        class="glass-card rounded-xl p-5 border-t-4 border-t-secondary-container shadow-sm flex flex-col justify-between h-32 relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-label-md text-sm text-on-surface-variant uppercase tracking-wider">Tổng
+                                nhiệm vụ</h3>
+                            <span class="material-symbols-outlined text-outline">assignment</span>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <span class="text-3xl font-bold text-on-surface">342</span>
+                            <span
+                                class="text-sm font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[14px]">trending_up</span> +12%
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Metric 2 -->
+                    <div
+                        class="glass-card rounded-xl p-5 border-t-4 border-t-primary shadow-sm flex flex-col justify-between h-32 relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-label-md text-sm text-on-surface-variant uppercase tracking-wider">Tỷ lệ
+                                hoàn thành</h3>
+                            <span class="material-symbols-outlined text-outline">check_circle</span>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <span class="text-3xl font-bold text-primary">91%</span>
+                            <div class="w-24 h-2 bg-surface-container-high rounded-full overflow-hidden mb-2">
+                                <div class="w-[91%] h-full bg-primary rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Metric 3 -->
+                    <div
+                        class="glass-card rounded-xl p-5 border-t-4 border-t-error shadow-sm flex flex-col justify-between h-32 relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-label-md text-sm text-on-surface-variant uppercase tracking-wider">Công việc
+                                quá hạn</h3>
+                            <span class="material-symbols-outlined text-error/70">warning</span>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <span class="text-3xl font-bold text-error">15</span>
+                            <span
+                                class="text-sm font-semibold text-error bg-error-container px-2 py-1 rounded flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[14px]">trending_down</span> -3
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Metric 4 -->
+                    <div
+                        class="glass-card rounded-xl p-5 border-t-4 border-t-tertiary-container shadow-sm flex flex-col justify-between h-32 relative overflow-hidden">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-label-md text-sm text-on-surface-variant uppercase tracking-wider">Phản ánh
+                                chưa xử lý</h3>
+                            <span class="material-symbols-outlined text-outline">forum</span>
+                        </div>
+                        <div class="flex items-end justify-between">
+                            <span class="text-3xl font-bold text-on-surface">07</span>
+                            <span
+                                class="text-sm font-semibold text-on-surface-variant bg-surface-container-high px-2 py-1 rounded flex items-center">
+                                Trật tự đô thị
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Layout Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left Column: Charts -->
+                    <div class="lg:col-span-2 flex flex-col gap-6">
+                        <!-- Chart Row 1 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass-card rounded-xl p-5 shadow-sm">
+                                <h3 class="font-title-lg text-sm mb-4">Tỷ lệ hoàn thành công việc theo tháng</h3>
+                                <div class="h-64 relative w-full">
+                                    <canvas id="lineChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="glass-card rounded-xl p-5 shadow-sm">
+                                <h3 class="font-title-lg text-sm mb-4">Trạng thái công việc</h3>
+                                <div class="h-64 relative w-full flex items-center justify-center">
+                                    <canvas id="doughnutChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Chart Row 2 -->
+                        <div class="glass-card rounded-xl p-5 shadow-sm">
+                            <h3 class="font-title-lg text-sm mb-4">KPI theo đơn vị trực thuộc</h3>
+                            <div class="h-72 relative w-full">
+                                <canvas id="barChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: AI Summary & Small Chart -->
+                    <div class="flex flex-col gap-6">
+                        <!-- AI Summary Card -->
+                        <div
+                            class="glass-card rounded-xl shadow-sm border-l-4 border-l-primary bg-gradient-to-br from-[#fff0ee] to-[#fff8f7] overflow-hidden">
+                            <div class="p-5 border-b border-outline-variant/30 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-[20px]"
+                                    style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                                <h3 class="font-title-lg text-sm font-bold text-primary">AI TÓM TẮT TÌNH HÌNH</h3>
+                            </div>
+                            <div class="p-5 space-y-4">
+                                <p class="font-body-md text-sm text-on-surface-variant leading-relaxed">
+                                    Tình hình tháng 8/2026 nhìn chung đạt kế hoạch. <strong
+                                        class="text-primary">91%</strong> nhiệm vụ được hoàn thành đúng hạn. Tuy nhiên,
+                                    <strong>Địa chính - Xây dựng</strong> có tỷ lệ hoàn thành 78%, thấp hơn trung bình
+                                    toàn đơn vị 9 điểm phần trăm. <strong class="text-error">07</strong> phản ánh đang
+                                    quá hạn, tập trung chủ yếu ở lĩnh vực trật tự đô thị.
+                                </p>
+                                <div>
+                                    <h4
+                                        class="font-label-md text-xs uppercase tracking-wider text-on-surface-variant mb-2">
+                                        Đề xuất hành động</h4>
+                                    <ul class="space-y-2">
+                                        <li class="flex items-start gap-2">
+                                            <span
+                                                class="material-symbols-outlined text-secondary-fixed-dim text-[16px] mt-0.5">priority_high</span>
+                                            <span class="font-body-md text-sm text-on-surface">Ưu tiên xử lý 3 nhiệm vụ
+                                                Địa chính có thời hạn trong 7 ngày.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span
+                                                class="material-symbols-outlined text-error text-[16px] mt-0.5">error</span>
+                                            <span class="font-body-md text-sm text-on-surface">Rà soát 7 phản ánh quá
+                                                hạn.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <span
+                                                class="material-symbols-outlined text-tertiary-container text-[16px] mt-0.5">monitoring</span>
+                                            <span class="font-body-md text-sm text-on-surface">Theo dõi KPI của 2 cán bộ
+                                                đang dưới 70%.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <button
+                                    class="w-full mt-2 py-2 border border-primary text-primary rounded-lg text-sm font-semibold hover:bg-primary hover:text-on-primary transition-colors">
+                                    Yêu cầu AI phân tích chi tiết
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Mini Chart: Phản ánh -->
+                        <div class="glass-card rounded-xl p-5 shadow-sm">
+                            <h3 class="font-title-lg text-sm mb-4">Phản ánh theo lĩnh vực</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-on-surface-variant">Trật tự đô thị</span>
+                                        <span class="font-semibold text-on-surface">45%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-container-high rounded-full h-1.5">
+                                        <div class="bg-primary h-1.5 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-on-surface-variant">Vệ sinh môi trường</span>
+                                        <span class="font-semibold text-on-surface">30%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-container-high rounded-full h-1.5">
+                                        <div class="bg-secondary-fixed-dim h-1.5 rounded-full" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-on-surface-variant">Thủ tục hành chính</span>
+                                        <span class="font-semibold text-on-surface">15%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-container-high rounded-full h-1.5">
+                                        <div class="bg-tertiary-container h-1.5 rounded-full" style="width: 15%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-on-surface-variant">Khác</span>
+                                        <span class="font-semibold text-on-surface">10%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-container-high rounded-full h-1.5">
+                                        <div class="bg-outline h-1.5 rounded-full" style="width: 10%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-outline-variant">
+                                <h3 class="font-title-lg text-sm text-on-surface-variant mb-1">Thời gian xử lý trung
+                                    bình</h3>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-2xl font-bold text-on-surface">2.4</span>
+                                    <span class="text-sm text-on-surface-variant">ngày</span>
+                                    <span
+                                        class="material-symbols-outlined text-emerald-600 ml-auto">trending_down</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Chart Configuration Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Colors from Tailwind config
+            const primaryColor = '#91000a';
+            const primaryContainer = '#b71c1c';
+            const secondaryContainer = '#fdd355';
+            const outlineColor = '#e4beb9';
+            const surfaceContainerHigh = '#ffe2de';
+            const textColor = '#271816';
+
+            // Common Chart Options
+            Chart.defaults.font.family = 'Inter';
+            Chart.defaults.color = '#5b403d';
+
+            // Line Chart: Tỷ lệ hoàn thành
+            const ctxLine = document.getElementById('lineChart').getContext('2d');
+            new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: ['Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8'],
+                    datasets: [{
+                        label: 'Tỷ lệ hoàn thành (%)',
+                        data: [82, 85, 84, 88, 89, 91],
+                        borderColor: primaryColor,
+                        backgroundColor: 'rgba(145, 0, 10, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: primaryColor,
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: false, min: 60, max: 100, grid: { color: surfaceContainerHigh } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Doughnut Chart: Trạng thái công việc
+            const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+            new Chart(ctxDoughnut, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Đúng hạn', 'Quá hạn', 'Đang xử lý'],
+                    datasets: [{
+                        data: [75, 10, 15],
+                        backgroundColor: [
+                            primaryContainer,
+                            '#ba1a1a', // error
+                            secondaryContainer
+                        ],
+                        borderWidth: 0,
+                        cutout: '70%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } }
+                    }
+                }
+            });
+
+            // Bar Chart: KPI theo đơn vị
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['Văn phòng', 'Tư pháp', 'Địa chính', 'Tài chính', 'Văn hóa'],
+                    datasets: [
+                        {
+                            label: 'Chỉ tiêu',
+                            data: [100, 100, 100, 100, 100],
+                            backgroundColor: surfaceContainerHigh,
+                            borderRadius: 4,
+                            barPercentage: 0.6
+                        },
+                        {
+                            label: 'Đạt được',
+                            data: [95, 92, 78, 88, 85],
+                            backgroundColor: primaryColor,
+                            borderRadius: 4,
+                            barPercentage: 0.6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, max: 110, grid: { color: surfaceContainerHigh } },
+                        x: { grid: { display: false }, stacked: true }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

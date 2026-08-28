@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Trợ lý AI - Quản lý Hành chính Công</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#f9dcd8",
+                        "on-surface": "#271816",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#ffe08b",
+                        "primary-container": "#b71c1c",
+                        "surface-container-high": "#ffe2de",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#ffcac4",
+                        "on-tertiary-fixed": "#001c37",
+                        "outline": "#8f706c",
+                        "on-tertiary-container": "#bed9ff",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#d2e4ff",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#f9dcd8",
+                        "on-tertiary-fixed-variant": "#00497e",
+                        "on-secondary-container": "#735a00",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-bright": "#fff8f7",
+                        "surface-container-low": "#fff0ee",
+                        "inverse-on-surface": "#ffedea",
+                        "on-surface-variant": "#5b403d",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "secondary-container": "#fdd355",
+                        "surface-dim": "#f0d4d0",
+                        "background": "#fff8f7",
+                        "tertiary": "#00487d",
+                        "surface-tint": "#b91d1d",
+                        "on-primary-fixed-variant": "#93000b",
+                        "primary": "#91000a",
+                        "on-secondary-fixed-variant": "#584400",
+                        "primary-fixed": "#ffdad6",
+                        "secondary-fixed-dim": "#ebc246",
+                        "inverse-primary": "#ffb4ab",
+                        "tertiary-container": "#0060a4",
+                        "outline-variant": "#e4beb9",
+                        "on-primary-fixed": "#410002",
+                        "inverse-surface": "#3e2c2a",
+                        "on-background": "#271816",
+                        "surface": "#fff8f7",
+                        "secondary": "#745b00",
+                        "surface-container": "#ffe9e6",
+                        "tertiary-fixed-dim": "#a0caff",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar_width": "260px",
+                        "stack_md": "16px",
+                        "stack_lg": "24px",
+                        "sidebar_collapsed": "72px",
+                        "container_max_width": "1440px",
+                        "header_height": "64px",
+                        "margin_desktop": "32px",
+                        "stack_sm": "8px",
+                        "margin_mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #e4beb9;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background font-body-md text-on-background flex min-h-screen selection:bg-primary-container selection:text-on-primary-container antialiased">
+    <!-- SideNavBar -->
+    <aside
+        class="w-sidebar_width h-screen sticky top-0 left-0 bg-primary dark:bg-primary border-r border-outline-variant hidden md:flex flex-col h-full py-stack_lg px-stack_sm z-50">
+        <div class="flex items-center gap-3 px-4 mb-8">
+            <img class="w-10 h-10 rounded-full bg-white object-cover"
+                data-alt="A highly detailed official commune emblem, reflecting Vietnamese administrative authority. The emblem is rendered in a modern, scalable vector style, featuring deep red and bright gold colors. The image is clean, sharp, and suitable for a digital government dashboard interface."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC09NHLEi6MFCfe0FyDxTEUWUGkxsNiTAZBCoT4I6Mkk0GtlMX8P7eETFyLqWUv6b4OWH611b2ixAbDXgA-DJBh3qljrnR_FXgVJDYGrWUjq6U3MyOS79RDKhes21hqlQLIhV-ncCL3OAMC-2H3SN313ElLi72LSmuA2sfER_78QwEYAbKrjOBxFymcOkKOyckMzvW6rsvEjlnUnlyJ-YWmBcFnVL2J382RQriHvCL5eoVPYooBN6V8FA" />
+            <div>
+                <h1 class="font-headline-md text-headline-md font-bold text-on-primary">UBND Cấp Xã</h1>
+                <p class="font-label-sm text-label-sm text-on-primary/80">Hệ thống điều hành số</p>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                Tổng quan
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./calendar.html">
+                <span class="material-symbols-outlined">calendar_today</span>
+                Lịch công tác
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./kpi.html">
+                <span class="material-symbols-outlined">assignment</span>
+                KPI &amp; Công việc
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./feedback.html">
+                <span class="material-symbols-outlined">forum</span>
+                Phản ánh người dân
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./voting.html">
+                <span class="material-symbols-outlined">how_to_vote</span>
+                Biểu quyết
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./report.html">
+                <span class="material-symbols-outlined">analytics</span>
+                Báo cáo
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                Quản trị hệ thống
+            </a>
+        </nav>
+        <div class="mt-auto px-4">
+            <button
+                class="w-full flex items-center justify-center gap-2 bg-secondary-container text-on-secondary-container py-3 rounded-lg font-title-lg text-title-lg font-semibold hover:opacity-90 transition-all duration-150">
+                <span class="material-symbols-outlined">smart_toy</span>
+                Trợ lý AI
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0">
+        <!-- TopNavBar -->
+        <header
+            class="h-header_height w-full sticky top-0 z-40 bg-surface dark:bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin_desktop transition-transform">
+            <div class="flex items-center gap-4">
+                <!-- Mobile Menu Button (Hidden on Desktop) -->
+                <button class="md:hidden text-primary hover:text-primary-container p-2 rounded-md">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="font-headline-sm text-headline-sm font-bold text-on-surface">Quản lý Hành chính Công</div>
+            </div>
+            <!-- Search Bar (on_left as per JSON, but putting it centrally for layout balance in this specific design context, though adhering to 'left' relative to actions) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input
+                    class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-body-md bg-surface-bright"
+                    placeholder="Tìm kiếm hồ sơ, công văn..." type="text" />
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low relative hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">smart_toy</span>
+                    </button>
+                </div>
+                <div
+                    class="flex items-center gap-3 pl-4 border-l border-outline-variant cursor-pointer hover:opacity-80 transition-opacity">
+                    <img class="w-9 h-9 rounded-full object-cover"
+                        data-alt="A professional headshot of a Vietnamese government official, late 40s, wearing a formal suit and tie. The portrait is well-lit with soft, neutral lighting, suitable for a digital profile avatar on an administrative dashboard. The background is a clean, solid light grey."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp-2qHV_Ytx1hYBqQ0heC7DvML7KbKYajP2YqTSd4AFMz2HuCrtx-tFjzUESE5VztQh8wZvb9wHG2AdkHpMfL3_29z4wn1GwgHoF1BpcoJAVOajK43uSWnqbCADarGKXKhTbHCQy0X7XEIpjyZIv1nshFFuq5Frfqzrw1J9q8yCWs8ryW7ZSvwj9VqiYDl7Vha06Uj24OsNjoIaNMQb7aWvx4m70UnrfccD4QsN9m-hDoKYBUncYAVBw" />
+                    <div class="hidden md:block text-right">
+                        <p class="font-label-md text-label-md text-primary font-bold">Nguyễn Văn A</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Chủ tịch UBND</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- AI Chat Interface Content -->
+        <div class="flex-1 flex h-[calc(100vh-64px)] overflow-hidden bg-background">
+            <!-- Left Panel: Request History -->
+            <div
+                class="w-80 border-r border-outline-variant bg-surface-container-lowest flex flex-col flex-shrink-0 hidden lg:flex">
+                <div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+                    <h2 class="font-title-lg text-title-lg text-on-surface">Lịch sử yêu cầu</h2>
+                    <button
+                        class="text-primary hover:bg-primary-container hover:text-on-primary-container p-1.5 rounded-full transition-colors">
+                        <span class="material-symbols-outlined text-sm">edit_square</span>
+                    </button>
+                </div>
+                <!-- Search History -->
+                <div class="p-3">
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm">search</span>
+                        <input
+                            class="w-full bg-surface-container pl-9 pr-3 py-2 rounded-md border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-sm font-body-md placeholder:text-on-surface-variant"
+                            placeholder="Tìm kiếm lịch sử..." type="text" />
+                    </div>
+                </div>
+                <!-- History List -->
+                <div class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-1">
+                    <div class="text-xs font-label-sm text-on-surface-variant px-2 py-1 mt-2 uppercase tracking-wider">
+                        Hôm nay</div>
+                    <button
+                        class="w-full text-left px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant flex items-start gap-2 group">
+                        <span class="material-symbols-outlined text-primary text-sm mt-0.5">chat_bubble</span>
+                        <span
+                            class="text-sm font-body-md text-on-surface line-clamp-2 leading-tight group-hover:text-primary transition-colors">Báo
+                            cáo tiến độ dự án đường X</span>
+                    </button>
+                    <button
+                        class="w-full text-left px-3 py-2 rounded-md hover:bg-surface-container-low flex items-start gap-2 group transition-colors">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant text-sm mt-0.5">chat_bubble</span>
+                        <span
+                            class="text-sm font-body-md text-on-surface-variant line-clamp-2 leading-tight group-hover:text-on-surface transition-colors">Tóm
+                            tắt văn bản số 12/UBND về quản lý đất đai</span>
+                    </button>
+                    <div class="text-xs font-label-sm text-on-surface-variant px-2 py-1 mt-4 uppercase tracking-wider">
+                        Hôm qua</div>
+                    <button
+                        class="w-full text-left px-3 py-2 rounded-md hover:bg-surface-container-low flex items-start gap-2 group transition-colors">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant text-sm mt-0.5">chat_bubble</span>
+                        <span
+                            class="text-sm font-body-md text-on-surface-variant line-clamp-2 leading-tight group-hover:text-on-surface transition-colors">Soạn
+                            thảo giấy mời họp GPMB</span>
+                    </button>
+                    <button
+                        class="w-full text-left px-3 py-2 rounded-md hover:bg-surface-container-low flex items-start gap-2 group transition-colors">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant text-sm mt-0.5">chat_bubble</span>
+                        <span
+                            class="text-sm font-body-md text-on-surface-variant line-clamp-2 leading-tight group-hover:text-on-surface transition-colors">Quy
+                            trình cấp giấy phép xây dựng nhà ở riêng lẻ</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Main Chat Area -->
+            <div class="flex-1 flex flex-col relative bg-[#F0F7FF]">
+                <!-- Knowledge Base Indicator -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 z-10">
+                    <div
+                        class="bg-surface border border-outline-variant shadow-sm rounded-full px-4 py-1.5 flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        <span class="font-label-md text-xs text-on-surface-variant">Đã nạp <strong
+                                class="text-tertiary">450</strong> văn bản quy phạm pháp luật</span>
+                    </div>
+                </div>
+                <!-- Chat Messages Canvas -->
+                <div class="flex-1 overflow-y-auto custom-scrollbar p-6 pt-16 space-y-6">
+                    <!-- AI Welcome / Intro -->
+                    <div class="flex flex-col items-center justify-center h-full max-w-2xl mx-auto space-y-8 pb-20">
+                        <div
+                            class="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-primary-container shadow-md flex items-center justify-center p-4">
+                            <span class="material-symbols-outlined text-white text-4xl"
+                                style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                        </div>
+                        <div class="text-center space-y-2">
+                            <h2 class="font-display-lg text-display-lg text-on-surface">Xin chào, tôi là <span
+                                    class="text-primary">Trợ lý AI</span></h2>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant">Hỗ trợ tra cứu quy định, tóm
+                                tắt báo cáo và phân tích dữ liệu hành chính công.</p>
+                        </div>
+                        <!-- Quick Suggestions (Bento Grid Style) -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full mt-8">
+                            <button
+                                class="bg-surface p-4 rounded-xl border border-outline-variant shadow-sm hover:border-primary hover:shadow-md transition-all text-left flex flex-col gap-3 group">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:text-on-primary text-sm">summarize</span>
+                                </div>
+                                <span class="font-title-lg text-sm text-on-surface">Tóm tắt văn bản</span>
+                            </button>
+                            <button
+                                class="bg-surface p-4 rounded-xl border border-outline-variant shadow-sm hover:border-primary hover:shadow-md transition-all text-left flex flex-col gap-3 group">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:text-on-primary text-sm">plagiarism</span>
+                                </div>
+                                <span class="font-title-lg text-sm text-on-surface">Tra cứu thủ tục hành chính</span>
+                            </button>
+                            <button
+                                class="bg-surface p-4 rounded-xl border border-outline-variant shadow-sm hover:border-primary hover:shadow-md transition-all text-left flex flex-col gap-3 group">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center group-hover:bg-primary-container transition-colors">
+                                    <span
+                                        class="material-symbols-outlined text-primary group-hover:text-on-primary text-sm">monitoring</span>
+                                </div>
+                                <span class="font-title-lg text-sm text-on-surface">Phân tích số liệu dân cư</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Example of a conversation (Hidden by default in this state, shown here for structural readiness) -->
+                    <!-- 
+                    <div class="flex gap-4 max-w-3xl mx-auto w-full">
+                        <img src="placeholder" data-alt="..." class="w-8 h-8 rounded-full">
+                        <div class="bg-surface px-4 py-3 rounded-2xl rounded-tl-sm shadow-sm border border-outline-variant">
+                            <p class="font-body-md">Cho tôi xin báo cáo tiến độ dự án đường X.</p>
+                        </div>
+                    </div>
+                    -->
+                </div>
+                <!-- Input Area -->
+                <div class="p-4 bg-surface border-t border-outline-variant shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+                    <div
+                        class="max-w-4xl mx-auto relative flex items-end gap-2 bg-surface-container-lowest rounded-xl border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary p-2 transition-all shadow-sm">
+                        <!-- Attach File -->
+                        <button
+                            class="p-2 text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low rounded-lg flex-shrink-0">
+                            <span class="material-symbols-outlined">attach_file</span>
+                        </button>
+                        <!-- Textarea -->
+                        <textarea
+                            class="w-full bg-transparent border-none focus:ring-0 resize-none max-h-32 py-2 font-body-md text-on-surface placeholder:text-on-surface-variant custom-scrollbar"
+                            placeholder="Nhập yêu cầu của bạn..." rows="1" style="min-height: 40px;"></textarea>
+                        <!-- Send Button -->
+                        <button
+                            class="p-2 bg-primary text-on-primary hover:bg-primary/90 transition-colors rounded-lg flex-shrink-0 shadow-sm">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">send</span>
+                        </button>
+                    </div>
+                    <div class="text-center mt-2">
+                        <p class="font-label-sm text-on-surface-variant text-[10px]">Trợ lý AI có thể mắc lỗi. Vui lòng
+                            kiểm tra lại thông tin quan trọng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

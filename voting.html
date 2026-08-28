@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>BIỂU QUYẾT &amp; LẤY Ý KIẾN</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fdd355",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#ffe2de",
+                        "tertiary-fixed": "#d2e4ff",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary-container": "#bed9ff",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "surface-tint": "#b91d1d",
+                        "surface-dim": "#f0d4d0",
+                        "on-primary-container": "#ffcac4",
+                        "primary": "#91000a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#745b00",
+                        "outline": "#8f706c",
+                        "surface-container-highest": "#f9dcd8",
+                        "surface-container": "#ffe9e6",
+                        "on-primary-fixed": "#410002",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#f9dcd8",
+                        "on-background": "#271816",
+                        "on-secondary-container": "#735a00",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#584400",
+                        "outline-variant": "#e4beb9",
+                        "tertiary-fixed-dim": "#a0caff",
+                        "tertiary": "#00487d",
+                        "background": "#fff8f7",
+                        "surface-container-low": "#fff0ee",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#271816",
+                        "primary-container": "#b71c1c",
+                        "surface": "#fff8f7",
+                        "inverse-surface": "#3e2c2a",
+                        "on-surface-variant": "#5b403d",
+                        "on-secondary-fixed": "#241a00",
+                        "secondary-fixed": "#ffe08b",
+                        "on-tertiary-fixed": "#001c37",
+                        "on-primary-fixed-variant": "#93000b",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb4ab",
+                        "inverse-on-surface": "#ffedea",
+                        "secondary-fixed-dim": "#ebc246",
+                        "tertiary-container": "#0060a4",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#00497e",
+                        "surface-bright": "#fff8f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar_width": "260px",
+                        "margin_mobile": "16px",
+                        "header_height": "64px",
+                        "gutter": "24px",
+                        "container_max_width": "1440px",
+                        "sidebar_collapsed": "72px",
+                        "stack_sm": "8px",
+                        "margin_desktop": "32px",
+                        "stack_md": "16px",
+                        "stack_lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex">
+    <!-- SideNavBar -->
+    <aside
+        class="w-sidebar_width h-screen sticky top-0 left-0 bg-primary dark:bg-primary border-r border-outline-variant hidden md:flex flex-col h-full py-stack_lg px-stack_sm z-50">
+        <div class="flex items-center gap-3 px-4 mb-8">
+            <img class="w-10 h-10 rounded-full bg-white object-cover"
+                data-alt="A highly detailed official commune emblem, reflecting Vietnamese administrative authority. The emblem is rendered in a modern, scalable vector style, featuring deep red and bright gold colors. The image is clean, sharp, and suitable for a digital government dashboard interface."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC09NHLEi6MFCfe0FyDxTEUWUGkxsNiTAZBCoT4I6Mkk0GtlMX8P7eETFyLqWUv6b4OWH611b2ixAbDXgA-DJBh3qljrnR_FXgVJDYGrWUjq6U3MyOS79RDKhes21hqlQLIhV-ncCL3OAMC-2H3SN313ElLi72LSmuA2sfER_78QwEYAbKrjOBxFymcOkKOyckMzvW6rsvEjlnUnlyJ-YWmBcFnVL2J382RQriHvCL5eoVPYooBN6V8FA" />
+            <div>
+                <h1 class="font-headline-md text-headline-md font-bold text-on-primary">UBND Cấp Xã</h1>
+                <p class="font-label-sm text-label-sm text-on-primary/80">Hệ thống điều hành số</p>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./index.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                Tổng quan
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./calendar.html">
+                <span class="material-symbols-outlined">calendar_today</span>
+                Lịch công tác
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./kpi.html">
+                <span class="material-symbols-outlined">assignment</span>
+                KPI &amp; Công việc
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./feedback.html">
+                <span class="material-symbols-outlined">forum</span>
+                Phản ánh người dân
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-secondary font-semibold font-title-lg text-title-lg transition-all duration-150 whitespace-nowrap"
+                href="./voting.html">
+                <span class="material-symbols-outlined">how_to_vote</span>
+                Biểu quyết
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./report.html">
+                <span class="material-symbols-outlined">analytics</span>
+                Báo cáo
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                Quản trị hệ thống
+            </a>
+        </nav>
+        <div class="mt-auto px-4">
+            <button
+                class="w-full flex items-center justify-center gap-2 bg-secondary-container text-on-secondary-container py-3 rounded-lg font-title-lg text-title-lg font-semibold hover:opacity-90 transition-all duration-150"
+                onclick="window.location.href='ai-agent.html'">
+                <span class="material-symbols-outlined">smart_toy</span>
+                Trợ lý AI
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- TopNavBar -->
+        <header
+            class="h-header_height w-full sticky top-0 z-40 bg-surface dark:bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin_desktop transition-transform">
+            <div class="flex items-center gap-4">
+                <!-- Mobile Menu Button (Hidden on Desktop) -->
+                <button class="md:hidden text-primary hover:text-primary-container p-2 rounded-md">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="font-headline-sm text-headline-sm font-bold text-on-surface">Quản lý Hành chính Công</div>
+            </div>
+            <!-- Search Bar (on_left as per JSON, but putting it centrally for layout balance in this specific design context, though adhering to 'left' relative to actions) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input
+                    class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-body-md bg-surface-bright"
+                    placeholder="Tìm kiếm hồ sơ, công văn..." type="text" />
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low relative hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">smart_toy</span>
+                    </button>
+                </div>
+                <div
+                    class="flex items-center gap-3 pl-4 border-l border-outline-variant cursor-pointer hover:opacity-80 transition-opacity">
+                    <img class="w-9 h-9 rounded-full object-cover"
+                        data-alt="A professional headshot of a Vietnamese government official, late 40s, wearing a formal suit and tie. The portrait is well-lit with soft, neutral lighting, suitable for a digital profile avatar on an administrative dashboard. The background is a clean, solid light grey."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp-2qHV_Ytx1hYBqQ0heC7DvML7KbKYajP2YqTSd4AFMz2HuCrtx-tFjzUESE5VztQh8wZvb9wHG2AdkHpMfL3_29z4wn1GwgHoF1BpcoJAVOajK43uSWnqbCADarGKXKhTbHCQy0X7XEIpjyZIv1nshFFuq5Frfqzrw1J9q8yCWs8ryW7ZSvwj9VqiYDl7Vha06Uj24OsNjoIaNMQb7aWvx4m70UnrfccD4QsN9m-hDoKYBUncYAVBw" />
+                    <div class="hidden md:block text-right">
+                        <p class="font-label-md text-label-md text-primary font-bold">Nguyễn Văn A</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Chủ tịch UBND</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Canvas -->
+        <main class="flex-1 p-gutter overflow-auto bg-surface-container-low">
+            <div class="max-w-container_max_width mx-auto space-y-gutter">
+                <!-- Page Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="font-display-lg text-display-lg text-on-background">BIỂU QUYẾT &amp; LẤY Ý KIẾN</h2>
+                        <p class="text-on-surface-variant mt-1 font-body-md">Quản lý và theo dõi các phiên biểu quyết
+                            của hội đồng nhân dân.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button
+                            class="px-4 py-2 border border-primary text-primary font-label-md text-label-md rounded hover:bg-primary-container hover:text-on-primary-container transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">download</span> Xuất biên bản
+                        </button>
+                        <button
+                            class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary/90 transition-colors shadow-sm flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm">add</span> Tạo biểu quyết
+                        </button>
+                    </div>
+                </div>
+                <!-- KPI Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div
+                        class="bg-surface rounded-lg border border-outline-variant p-6 border-t-4 border-t-secondary relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-9xl">pending_actions</span>
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface-variant mb-2">Đang diễn ra</p>
+                        <div class="flex items-end gap-3">
+                            <span class="text-4xl font-bold text-primary">03</span>
+                            <span class="text-label-sm text-on-surface-variant mb-1">Phiên</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface rounded-lg border border-outline-variant p-6 border-t-4 border-t-outline relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-9xl">hourglass_empty</span>
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface-variant mb-2">Chờ biểu quyết</p>
+                        <div class="flex items-end gap-3">
+                            <span class="text-4xl font-bold text-on-background">05</span>
+                            <span class="text-label-sm text-on-surface-variant mb-1">Phiên</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface rounded-lg border border-outline-variant p-6 border-t-4 border-t-[#00875A] relative overflow-hidden group">
+                        <div class="absolute -right-4 -top-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-9xl">task_alt</span>
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface-variant mb-2">Đã hoàn thành</p>
+                        <div class="flex items-end gap-3">
+                            <span class="text-4xl font-bold text-on-background">48</span>
+                            <span class="text-label-sm text-on-surface-variant mb-1">Phiên (Năm nay)</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Featured Active & Results Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                    <!-- Left Column: Featured Active + List -->
+                    <div class="lg:col-span-2 space-y-gutter">
+                        <!-- Featured Active Voting Card (Bento Style) -->
+                        <div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+                            <div
+                                class="bg-surface-variant px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+                                <div class="flex items-center gap-2 text-primary font-label-md text-label-md">
+                                    <span
+                                        class="material-symbols-outlined animate-pulse text-sm">radio_button_checked</span>
+                                    <span>PHIÊN BIỂU QUYẾT TRỌNG ĐIỂM</span>
+                                </div>
+                                <span
+                                    class="bg-[#E3FCEF] text-[#006644] px-2 py-1 rounded text-xs font-semibold flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">verified</span> Đủ điều kiện biểu
+                                    quyết
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-headline-md text-headline-md text-on-background mb-2">Thông qua Kế hoạch
+                                    Chuyển đổi số năm 2027</h3>
+                                <div class="flex items-center gap-4 text-on-surface-variant font-body-md mb-6">
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-sm">schedule</span> Hạn chót: 16:30 -
+                                        28/08/2026</span>
+                                    <span class="flex items-center gap-1"><span
+                                            class="material-symbols-outlined text-sm">gavel</span> Chủ tọa: Đ/c Nguyễn
+                                        Văn A</span>
+                                </div>
+                                <div class="mb-6">
+                                    <div class="flex justify-between items-end mb-2">
+                                        <span class="font-label-md text-label-md text-on-surface-variant">Tiến độ tham
+                                            gia (18/21 đại biểu)</span>
+                                        <span class="font-title-lg text-title-lg text-primary">86%</span>
+                                    </div>
+                                    <div class="w-full bg-surface-variant rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 86%"></div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-4">
+                                    <div
+                                        class="bg-surface-container p-4 rounded text-center border border-outline-variant/50">
+                                        <div class="text-2xl font-bold text-[#00875A] mb-1">16</div>
+                                        <div
+                                            class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">
+                                            Đồng ý</div>
+                                    </div>
+                                    <div
+                                        class="bg-surface-container p-4 rounded text-center border border-outline-variant/50">
+                                        <div class="text-2xl font-bold text-error mb-1">1</div>
+                                        <div
+                                            class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">
+                                            Không đồng ý</div>
+                                    </div>
+                                    <div
+                                        class="bg-surface-container p-4 rounded text-center border border-outline-variant/50">
+                                        <div class="text-2xl font-bold text-secondary mb-1">1</div>
+                                        <div
+                                            class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">
+                                            Ý kiến khác</div>
+                                    </div>
+                                    <div
+                                        class="bg-surface-container p-4 rounded text-center border border-outline-variant/50 opacity-60">
+                                        <div class="text-2xl font-bold text-on-surface mb-1">3</div>
+                                        <div
+                                            class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">
+                                            Chưa biểu quyết</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Voting List Table -->
+                        <div class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+                            <div
+                                class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-[#F9FAFB]">
+                                <h3 class="font-title-lg text-title-lg text-on-background">Danh sách biểu quyết</h3>
+                                <div class="flex gap-2">
+                                    <select
+                                        class="text-sm border-outline-variant rounded py-1 pl-3 pr-8 bg-surface focus:ring-primary focus:border-primary">
+                                        <option>Tất cả trạng thái</option>
+                                        <option>Đang diễn ra</option>
+                                        <option>Đã kết thúc</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm whitespace-nowrap">
+                                    <thead
+                                        class="bg-[#F9FAFB] text-on-surface-variant font-label-md uppercase border-b border-outline-variant">
+                                        <tr>
+                                            <th class="px-6 py-3 font-semibold">Nội dung</th>
+                                            <th class="px-6 py-3 font-semibold">Thời hạn</th>
+                                            <th class="px-6 py-3 font-semibold text-center">Tham gia</th>
+                                            <th class="px-6 py-3 font-semibold">Trạng thái</th>
+                                            <th class="px-6 py-3 font-semibold">Kết quả</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-outline-variant text-on-background font-body-md">
+                                        <tr class="hover:bg-surface-container-low transition-colors">
+                                            <td class="px-6 py-4">
+                                                <div class="font-medium max-w-xs truncate"
+                                                    title="Quyết định phân bổ ngân sách xã 6 tháng cuối năm">Quyết định
+                                                    phân bổ ngân sách xã 6 tháng cuối năm</div>
+                                                <div class="text-xs text-on-surface-variant">Tạo bởi: Văn phòng UBND
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <div>17:00</div>
+                                                <div class="text-xs text-on-surface-variant">Hôm nay</div>
+                                            </td>
+                                            <td class="px-6 py-4 text-center">
+                                                <span class="font-medium">21/21</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E3FCEF] text-[#006644]">
+                                                    Đã kết thúc
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span class="text-[#00875A] font-semibold">Thông qua (100%)</span>
+                                            </td>
+                                        </tr>
+                                        <tr
+                                            class="hover:bg-surface-container-low transition-colors bg-primary-fixed/20">
+                                            <td class="px-6 py-4 border-l-4 border-primary">
+                                                <div class="font-medium max-w-xs truncate text-primary"
+                                                    title="Thông qua Kế hoạch Chuyển đổi số năm 2027">Thông qua Kế hoạch
+                                                    Chuyển đổi số năm 2027</div>
+                                                <div class="text-xs text-on-surface-variant">Tạo bởi: Ban CĐS</div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <div>16:30</div>
+                                                <div class="text-xs text-on-surface-variant">28/08/2026</div>
+                                            </td>
+                                            <td class="px-6 py-4 text-center">
+                                                <span class="font-medium">18/21</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#DEEBFF] text-[#0747A6]">
+                                                    Đang diễn ra
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span class="text-on-surface-variant italic">Đang cập nhật...</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-surface-container-low transition-colors">
+                                            <td class="px-6 py-4">
+                                                <div class="font-medium max-w-xs truncate"
+                                                    title="Quy hoạch sử dụng đất khu vực Thôn 3">Quy hoạch sử dụng đất
+                                                    khu vực Thôn 3</div>
+                                                <div class="text-xs text-on-surface-variant">Tạo bởi: Địa chính</div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <div>08:00</div>
+                                                <div class="text-xs text-on-surface-variant">05/09/2026</div>
+                                            </td>
+                                            <td class="px-6 py-4 text-center">
+                                                <span class="font-medium">0/21</span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span
+                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FFFAE6] text-[#FF8B00]">
+                                                    Chờ phê duyệt
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span class="text-on-surface-variant">-</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Column: Result Detail View -->
+                    <div class="lg:col-span-1 space-y-gutter">
+                        <div class="bg-surface border border-outline-variant rounded-lg flex flex-col h-full">
+                            <div class="px-6 py-4 border-b border-outline-variant bg-[#F9FAFB]">
+                                <h3 class="font-title-lg text-title-lg text-on-background">Kết quả biểu quyết chi tiết
+                                </h3>
+                                <p class="text-xs text-on-surface-variant mt-1 truncate">Kế hoạch CĐS năm 2027</p>
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col">
+                                <!-- Donut Chart Placeholder (CSS based) -->
+                                <div class="flex justify-center items-center py-4 mb-6">
+                                    <div class="relative w-40 h-40 rounded-full flex items-center justify-center"
+                                        style="background: conic-gradient(#00875A 0% 88%, #ba1a1a 88% 94%, #745b00 94% 100%);">
+                                        <div
+                                            class="absolute inset-0 m-4 bg-surface rounded-full flex flex-col items-center justify-center shadow-inner">
+                                            <span class="text-2xl font-bold text-on-background">18</span>
+                                            <span class="text-xs text-on-surface-variant">Tổng phiếu</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Legend -->
+                                <div class="space-y-2 mb-6 text-sm">
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-3 h-3 rounded-full bg-[#00875A]"></div> Đồng ý
+                                        </div>
+                                        <span class="font-medium">16 (88%)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-3 h-3 rounded-full bg-error"></div> Không đồng ý
+                                        </div>
+                                        <span class="font-medium">1 (6%)</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-3 h-3 rounded-full bg-secondary"></div> Ý kiến khác
+                                        </div>
+                                        <span class="font-medium">1 (6%)</span>
+                                    </div>
+                                </div>
+                                <h4 class="font-label-md text-label-md text-on-surface-variant uppercase mb-3">Lịch sử
+                                    bỏ phiếu (Gần nhất)</h4>
+                                <div class="space-y-3 flex-1 overflow-y-auto pr-2">
+                                    <div
+                                        class="flex items-start justify-between text-sm pb-3 border-b border-outline-variant/50">
+                                        <div>
+                                            <p class="font-medium text-on-background">Lê Văn B</p>
+                                            <p class="text-xs text-on-surface-variant">Phó Chủ tịch</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-[#00875A] font-medium block">Đồng ý</span>
+                                            <span class="text-xs text-on-surface-variant">14:05</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-start justify-between text-sm pb-3 border-b border-outline-variant/50">
+                                        <div>
+                                            <p class="font-medium text-on-background">Trần Thị C</p>
+                                            <p class="text-xs text-on-surface-variant">Trưởng phòng Tài chính</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-[#00875A] font-medium block">Đồng ý</span>
+                                            <span class="text-xs text-on-surface-variant">14:02</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-start justify-between text-sm pb-3 border-b border-outline-variant/50">
+                                        <div>
+                                            <p class="font-medium text-on-background">Phạm Văn D</p>
+                                            <p class="text-xs text-on-surface-variant">Trưởng Công an</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-secondary font-medium block">Ý kiến khác</span>
+                                            <span class="text-xs text-on-surface-variant">13:58</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="bg-surface-variant px-4 py-3 rounded-b-lg border-t border-outline-variant text-center">
+                                <p
+                                    class="text-[10px] text-on-surface-variant font-medium flex items-center justify-center gap-1">
+                                    <span class="material-symbols-outlined text-[12px]">lock</span>
+                                    Hệ thống ghi nhận bằng chữ ký số • Thời gian thực • Minh bạch
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

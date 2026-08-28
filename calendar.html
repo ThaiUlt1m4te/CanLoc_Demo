@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lịch công tác - Quản lý Hành chính Công</title>
+    <!-- Material Symbols & Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#93000b",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#584400",
+                        "on-secondary-container": "#735a00",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#bed9ff",
+                        "on-surface-variant": "#5b403d",
+                        "surface-container-highest": "#f9dcd8",
+                        "on-primary-fixed": "#410002",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#00487d",
+                        "on-tertiary-fixed-variant": "#00497e",
+                        "inverse-surface": "#3e2c2a",
+                        "secondary-fixed": "#ffe08b",
+                        "surface-dim": "#f0d4d0",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "primary": "#91000a",
+                        "outline": "#8f706c",
+                        "secondary-container": "#fdd355",
+                        "primary-container": "#b71c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#b91d1d",
+                        "on-tertiary-fixed": "#001c37",
+                        "surface-bright": "#fff8f7",
+                        "surface": "#fff8f7",
+                        "on-surface": "#271816",
+                        "primary-fixed": "#ffdad6",
+                        "tertiary-fixed": "#d2e4ff",
+                        "surface-container": "#ffe9e6",
+                        "inverse-on-surface": "#ffedea",
+                        "tertiary-container": "#0060a4",
+                        "on-background": "#271816",
+                        "secondary": "#745b00",
+                        "surface-variant": "#f9dcd8",
+                        "background": "#fff8f7",
+                        "surface-container-low": "#fff0ee",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#e4beb9",
+                        "tertiary-fixed-dim": "#a0caff",
+                        "surface-container-high": "#ffe2de",
+                        "secondary-fixed-dim": "#ebc246",
+                        "inverse-primary": "#ffb4ab",
+                        "on-primary-container": "#ffcac4",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#241a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "header_height": "64px",
+                        "stack_sm": "8px",
+                        "stack_md": "16px",
+                        "sidebar_width": "260px",
+                        "gutter": "24px",
+                        "container_max_width": "1440px",
+                        "margin_desktop": "32px",
+                        "sidebar_collapsed": "72px",
+                        "stack_lg": "24px",
+                        "margin_mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter", "sans-serif"],
+                        "title-lg": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Custom Scrollbar for dense lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e4beb9;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8f706c;
+        }
+    </style>
+</head>
+
+<body class="text-on-background flex h-screen overflow-hidden">
+    <!-- SideNavBar -->
+    <aside class=" w-sidebar_width h-screen sticky top-0 left-0 bg-primary dark:bg-primary border-r border-outline-variant
+    hidden md:flex flex-col h-full py-stack_lg px-stack_sm z-50">
+        <div class="flex items-center gap-3 px-4 mb-8">
+            <img class="w-10 h-10 rounded-full bg-white object-cover"
+                data-alt="A highly detailed official commune emblem, reflecting Vietnamese administrative authority. The emblem is rendered in a modern, scalable vector style, featuring deep red and bright gold colors. The image is clean, sharp, and suitable for a digital government dashboard interface."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC09NHLEi6MFCfe0FyDxTEUWUGkxsNiTAZBCoT4I6Mkk0GtlMX8P7eETFyLqWUv6b4OWH611b2ixAbDXgA-DJBh3qljrnR_FXgVJDYGrWUjq6U3MyOS79RDKhes21hqlQLIhV-ncCL3OAMC-2H3SN313ElLi72LSmuA2sfER_78QwEYAbKrjOBxFymcOkKOyckMzvW6rsvEjlnUnlyJ-YWmBcFnVL2J382RQriHvCL5eoVPYooBN6V8FA" />
+            <div>
+                <h1 class="font-headline-md text-headline-md font-bold text-on-primary">UBND Cấp Xã</h1>
+                <p class="font-label-sm text-label-sm text-on-primary/80">Hệ thống điều hành số</p>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./index.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                Tổng quan
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-secondary font-semibold font-title-lg text-title-lg transition-all duration-150 whitespace-nowrap"
+                href="#">
+                <span class="material-symbols-outlined">calendar_today</span>
+                Lịch công tác
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./kpi.html">
+                <span class="material-symbols-outlined">assignment</span>
+                KPI &amp; Công việc
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./feedback.html">
+                <span class="material-symbols-outlined">forum</span>
+                Phản ánh người dân
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./voting.html">
+                <span class="material-symbols-outlined">how_to_vote</span>
+                Biểu quyết
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./report.html">
+                <span class="material-symbols-outlined">analytics</span>
+                Báo cáo
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary/80 hover:text-on-primary hover:bg-primary-container transition-colors duration-200 font-title-lg text-title-lg whitespace-nowrap"
+                href="./admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                Quản trị hệ thống
+            </a>
+        </nav>
+        <div class="mt-auto px-4">
+            <button
+                class="w-full flex items-center justify-center gap-2 bg-secondary-container text-on-secondary-container py-3 rounded-lg font-title-lg text-title-lg font-semibold hover:opacity-90 transition-all duration-150"
+                onclick="window.location.href='ai-agent.html'">
+                <span class="material-symbols-outlined">smart_toy</span>
+                Trợ lý AI
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden">
+        <!-- TopNavBar -->
+        <header
+            class="h-header_height w-full sticky top-0 z-40 bg-surface dark:bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin_desktop transition-transform">
+            <div class="flex items-center gap-4">
+                <!-- Mobile Menu Button (Hidden on Desktop) -->
+                <button class="md:hidden text-primary hover:text-primary-container p-2 rounded-md">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="font-headline-sm text-headline-sm font-bold text-on-surface">Quản lý Hành chính Công</div>
+            </div>
+            <!-- Search Bar (on_left as per JSON, but putting it centrally for layout balance in this specific design context, though adhering to 'left' relative to actions) -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input
+                    class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-body-md bg-surface-bright"
+                    placeholder="Tìm kiếm hồ sơ, công văn..." type="text" />
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low relative hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low hover:scale-95 transition-transform">
+                        <span class="material-symbols-outlined">smart_toy</span>
+                    </button>
+                </div>
+                <div
+                    class="flex items-center gap-3 pl-4 border-l border-outline-variant cursor-pointer hover:opacity-80 transition-opacity">
+                    <img class="w-9 h-9 rounded-full object-cover"
+                        data-alt="A professional headshot of a Vietnamese government official, late 40s, wearing a formal suit and tie. The portrait is well-lit with soft, neutral lighting, suitable for a digital profile avatar on an administrative dashboard. The background is a clean, solid light grey."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp-2qHV_Ytx1hYBqQ0heC7DvML7KbKYajP2YqTSd4AFMz2HuCrtx-tFjzUESE5VztQh8wZvb9wHG2AdkHpMfL3_29z4wn1GwgHoF1BpcoJAVOajK43uSWnqbCADarGKXKhTbHCQy0X7XEIpjyZIv1nshFFuq5Frfqzrw1J9q8yCWs8ryW7ZSvwj9VqiYDl7Vha06Uj24OsNjoIaNMQb7aWvx4m70UnrfccD4QsN9m-hDoKYBUncYAVBw" />
+                    <div class="hidden md:block text-right">
+                        <p class="font-label-md text-label-md text-primary font-bold">Nguyễn Văn A</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Chủ tịch UBND</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Canvas -->
+        <main class="flex-1 overflow-auto p-4 md:p-6 lg:p-8 bg-surface-container-low flex flex-col gap-6">
+            <!-- Breadcrumb & Header Title -->
+            <div class="flex flex-col gap-1">
+                <nav class="flex items-center text-xs text-on-surface-variant font-medium">
+                    <a class="hover:text-primary transition-colors" href="#">Trang chủ</a>
+                    <span class="material-symbols-outlined text-[14px] mx-1">chevron_right</span>
+                    <span class="text-on-surface">Lịch công tác</span>
+                </nav>
+                <div class="flex justify-between items-end flex-wrap gap-4 mt-2">
+                    <h1 class="font-display-lg text-display-lg text-on-surface">Lịch công tác tuần 37</h1>
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-3">
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 border border-primary text-primary hover:bg-primary-container hover:text-on-primary-container rounded-lg font-label-md text-label-md transition-colors bg-surface">
+                            <span class="material-symbols-outlined text-[18px]">sync</span>
+                            Đồng bộ lịch
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 border border-primary text-primary hover:bg-primary-container hover:text-on-primary-container rounded-lg font-label-md text-label-md transition-colors bg-surface">
+                            <span class="material-symbols-outlined text-[18px]">download</span>
+                            Xuất lịch
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md font-semibold hover:bg-primary-container shadow-sm transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">add</span>
+                            Tạo lịch công tác
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Content Area Layout: Sidebar Filters + Calendar View -->
+            <div class="flex flex-col xl:flex-row gap-6 flex-1 min-h-[600px]">
+                <!-- Left Filter Sidebar -->
+                <div class="w-full xl:w-64 shrink-0 flex flex-col gap-6">
+                    <!-- Mini Calendar -->
+                    <div class="bg-surface rounded-xl border border-outline-variant p-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-title-lg text-title-lg text-on-surface">Tháng 9, 2023</span>
+                            <div class="flex gap-1">
+                                <button class="p-1 hover:bg-surface-variant rounded text-on-surface-variant"><span
+                                        class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+                                <button class="p-1 hover:bg-surface-variant rounded text-on-surface-variant"><span
+                                        class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+                            </div>
+                        </div>
+                        <div
+                            class="grid grid-cols-7 gap-1 text-center text-xs mb-2 text-on-surface-variant font-medium">
+                            <div>T2</div>
+                            <div>T3</div>
+                            <div>T4</div>
+                            <div>T5</div>
+                            <div>T6</div>
+                            <div>T7</div>
+                            <div>CN</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1 text-center text-sm">
+                            <div class="p-1 text-on-surface-variant/50">28</div>
+                            <div class="p-1 text-on-surface-variant/50">29</div>
+                            <div class="p-1 text-on-surface-variant/50">30</div>
+                            <div class="p-1 text-on-surface-variant/50">31</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">1</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">2</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer text-error">3</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">4</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">5</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">6</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">7</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">8</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer">9</div>
+                            <div class="p-1 hover:bg-surface-variant rounded cursor-pointer text-error">10</div>
+                            <!-- Active Week Row -->
+                            <div class="p-1 bg-secondary-container text-on-secondary-container rounded font-bold">11
+                            </div>
+                            <div class="p-1 bg-secondary-container text-on-secondary-container rounded font-bold">12
+                            </div>
+                            <div
+                                class="p-1 bg-secondary-container text-on-secondary-container rounded font-bold relative">
+                                13 <span
+                                    class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></span>
+                            </div>
+                            <div class="p-1 bg-secondary-container text-on-secondary-container rounded font-bold">14
+                            </div>
+                            <div class="p-1 bg-secondary-container text-on-secondary-container rounded font-bold">15
+                            </div>
+                            <div class="p-1 bg-secondary-container text-on-secondary-container rounded font-bold">16
+                            </div>
+                            <div
+                                class="p-1 bg-secondary-container text-on-secondary-container rounded font-bold text-error">
+                                17</div>
+                        </div>
+                    </div>
+                    <!-- Categories Filter -->
+                    <div class="bg-surface rounded-xl border border-outline-variant p-4 shadow-sm flex-1">
+                        <h3 class="font-title-lg text-title-lg text-on-surface mb-4">Lọc theo phòng ban</h3>
+                        <div class="flex flex-col gap-2">
+                            <label
+                                class="flex items-center gap-3 p-2 hover:bg-surface-variant rounded-lg cursor-pointer transition-colors">
+                                <input checked=""
+                                    class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary"
+                                    type="checkbox" />
+                                <span class="font-body-md text-body-md text-on-surface font-medium">Lịch của tôi</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-3 p-2 hover:bg-surface-variant rounded-lg cursor-pointer transition-colors">
+                                <input checked=""
+                                    class="w-4 h-4 text-secondary rounded border-outline-variant focus:ring-secondary"
+                                    type="checkbox" />
+                                <span class="font-body-md text-body-md text-on-surface">Lãnh đạo UBND</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-3 p-2 hover:bg-surface-variant rounded-lg cursor-pointer transition-colors">
+                                <input checked=""
+                                    class="w-4 h-4 text-tertiary-container rounded border-outline-variant focus:ring-tertiary-container"
+                                    type="checkbox" />
+                                <span class="font-body-md text-body-md text-on-surface">Văn phòng</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-3 p-2 hover:bg-surface-variant rounded-lg cursor-pointer transition-colors">
+                                <input class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary"
+                                    type="checkbox" />
+                                <span class="font-body-md text-body-md text-on-surface">Tư pháp - Hộ tịch</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-3 p-2 hover:bg-surface-variant rounded-lg cursor-pointer transition-colors">
+                                <input class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary"
+                                    type="checkbox" />
+                                <span class="font-body-md text-body-md text-on-surface">Văn hóa - Xã hội</span>
+                            </label>
+                            <label
+                                class="flex items-center gap-3 p-2 hover:bg-surface-variant rounded-lg cursor-pointer transition-colors">
+                                <input class="w-4 h-4 text-primary rounded border-outline-variant focus:ring-primary"
+                                    type="checkbox" />
+                                <span class="font-body-md text-body-md text-on-surface">Địa chính - Xây dựng</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Calendar Canvas -->
+                <div
+                    class="flex-1 bg-surface rounded-xl border border-outline-variant shadow-sm flex flex-col overflow-hidden relative">
+                    <!-- Calendar Header Controls -->
+                    <div class="p-4 border-b border-outline-variant flex justify-between items-center bg-[#F9FAFB]">
+                        <div class="flex items-center gap-4">
+                            <h2 class="font-headline-sm text-headline-sm text-on-surface">11 - 17 Tháng 9, 2023</h2>
+                            <div class="flex rounded-md shadow-sm" role="group">
+                                <button
+                                    class="px-4 py-1.5 text-sm font-medium text-on-surface-variant bg-surface border border-outline-variant rounded-l-lg hover:bg-surface-variant hover:text-primary transition-colors"
+                                    type="button">Ngày</button>
+                                <button
+                                    class="px-4 py-1.5 text-sm font-bold text-primary bg-primary-container/10 border-t border-b border-outline-variant relative"
+                                    type="button">
+                                    Tuần
+                                    <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary"></span>
+                                </button>
+                                <button
+                                    class="px-4 py-1.5 text-sm font-medium text-on-surface-variant bg-surface border border-outline-variant rounded-r-lg hover:bg-surface-variant hover:text-primary transition-colors"
+                                    type="button">Tháng</button>
+                            </div>
+                        </div>
+                        <button class="text-sm font-medium text-primary hover:underline">Hôm nay</button>
+                    </div>
+                    <!-- Calendar Grid (Weekly View) -->
+                    <div class="flex-1 overflow-auto flex relative">
+                        <!-- Time Column -->
+                        <div
+                            class="w-16 shrink-0 border-r border-outline-variant flex flex-col bg-surface-container-lowest">
+                            <div class="h-12 border-b border-outline-variant"></div> <!-- Header spacer -->
+                            <!-- Time Slots -->
+                            <div
+                                class="h-24 border-b border-outline-variant/30 text-xs text-on-surface-variant text-right pr-2 pt-2 relative">
+                                <span class="absolute -top-3 right-2 bg-surface px-1">08:00</span>
+                            </div>
+                            <div
+                                class="h-24 border-b border-outline-variant/30 text-xs text-on-surface-variant text-right pr-2 pt-2 relative">
+                                <span class="absolute -top-3 right-2 bg-surface px-1">10:00</span>
+                            </div>
+                            <div
+                                class="h-24 border-b border-outline-variant/30 text-xs text-on-surface-variant text-right pr-2 pt-2 relative">
+                                <span class="absolute -top-3 right-2 bg-surface px-1">12:00</span>
+                            </div>
+                            <div
+                                class="h-24 border-b border-outline-variant/30 text-xs text-on-surface-variant text-right pr-2 pt-2 relative">
+                                <span class="absolute -top-3 right-2 bg-surface px-1">14:00</span>
+                            </div>
+                            <div
+                                class="h-24 border-b border-outline-variant/30 text-xs text-on-surface-variant text-right pr-2 pt-2 relative">
+                                <span class="absolute -top-3 right-2 bg-surface px-1">16:00</span>
+                            </div>
+                            <div
+                                class="h-24 border-b border-outline-variant/30 text-xs text-on-surface-variant text-right pr-2 pt-2 relative">
+                                <span class="absolute -top-3 right-2 bg-surface px-1">18:00</span>
+                            </div>
+                        </div>
+                        <!-- Days Columns -->
+                        <div class="flex-1 grid grid-cols-7 min-w-[800px]">
+                            <!-- Monday -->
+                            <div class="border-r border-outline-variant flex flex-col relative">
+                                <div
+                                    class="h-12 border-b border-outline-variant flex flex-col items-center justify-center bg-[#F9FAFB]">
+                                    <span class="text-xs text-on-surface-variant uppercase font-semibold">T2</span>
+                                    <span class="font-headline-sm text-headline-sm">11</span>
+                                </div>
+                                <div class="flex-1 relative">
+                                    <div class="absolute w-full border-b border-outline-variant/10 top-24"></div>
+                                    <div class="absolute w-full border-b border-outline-variant/10 top-48"></div>
+                                    <div class="absolute w-full border-b border-outline-variant/10 top-[18rem]"></div>
+                                    <!-- Event: 08:00 - Họp giao ban UBND -->
+                                    <div class="absolute top-0 left-1 right-1 h-[4.5rem] bg-error-container/30 border-l-4 border-primary rounded shadow-sm p-2 text-xs overflow-hidden hover:shadow-md hover:bg-error-container/50 transition-all cursor-pointer group"
+                                        onclick="document.getElementById('event-drawer').classList.remove('translate-x-full');">
+                                        <div class="font-semibold text-primary truncate group-hover:underline">Họp giao
+                                            ban UBND</div>
+                                        <div class="text-on-surface-variant mt-1 flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-[12px]">schedule</span> 08:00 -
+                                            09:30
+                                        </div>
+                                    </div>
+                                    <!-- Event: 10:00 - Tiếp công dân định kỳ -->
+                                    <div
+                                        class="absolute top-[6rem] left-1 right-1 h-[4rem] bg-tertiary-fixed/30 border-l-4 border-tertiary-container rounded shadow-sm p-2 text-xs overflow-hidden hover:shadow-md transition-all cursor-pointer">
+                                        <div class="flex justify-between items-start">
+                                            <div class="font-semibold text-tertiary truncate">Tiếp công dân định kỳ
+                                            </div>
+                                            <!-- Notification badge for change -->
+                                            <span class="w-2 h-2 rounded-full bg-error shrink-0"
+                                                title="Đã cập nhật"></span>
+                                        </div>
+                                        <div class="text-on-surface-variant mt-1 flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-[12px]">location_on</span> Phòng
+                                            Tiếp Dân
+                                        </div>
+                                    </div>
+                                    <!-- Event: 14:00 - Họp Ban Chỉ đạo Chuyển đổi số -->
+                                    <div
+                                        class="absolute top-[18rem] left-1 right-1 h-[4rem] bg-secondary-fixed/30 border-l-4 border-secondary rounded shadow-sm p-2 text-xs overflow-hidden hover:shadow-md transition-all cursor-pointer">
+                                        <div class="font-semibold text-secondary truncate">Ban Chỉ đạo CĐS</div>
+                                        <div class="text-on-surface-variant mt-1">14:00 - 15:30</div>
+                                    </div>
+                                    <!-- Event: 16:00 - Kiểm tra trật tự đô thị -->
+                                    <div
+                                        class="absolute top-[24rem] left-1 right-1 h-[3rem] bg-surface-container-high border border-outline-variant border-l-4 border-outline rounded shadow-sm p-1.5 text-xs overflow-hidden hover:shadow-md transition-all cursor-pointer">
+                                        <div class="font-semibold text-on-surface truncate">Kiểm tra TT Đô thị</div>
+                                        <div class="text-on-surface-variant">16:00 - 17:00</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Tuesday -->
+                            <div class="border-r border-outline-variant flex flex-col relative bg-surface-variant/20">
+                                <div
+                                    class="h-12 border-b border-outline-variant flex flex-col items-center justify-center bg-[#F9FAFB]">
+                                    <span class="text-xs text-on-surface-variant uppercase font-semibold">T3</span>
+                                    <span class="font-headline-sm text-headline-sm">12</span>
+                                </div>
+                                <div class="flex-1 relative">
+                                    <!-- Event: 09:00 - Làm việc với TNMT -->
+                                    <div
+                                        class="absolute top-[3rem] left-1 right-1 h-[4rem] bg-error-container/30 border-l-4 border-primary rounded shadow-sm p-2 text-xs overflow-hidden hover:shadow-md transition-all cursor-pointer">
+                                        <div class="font-semibold text-primary line-clamp-2 leading-tight">Làm việc với
+                                            Phòng TNMT</div>
+                                        <div class="text-on-surface-variant mt-0.5">09:00 - 10:30</div>
+                                    </div>
+                                    <!-- Event: 14:30 - Hội nghị triển khai -->
+                                    <div
+                                        class="absolute top-[19.5rem] left-1 right-1 h-[5rem] bg-secondary-fixed/30 border-l-4 border-secondary rounded shadow-sm p-2 text-xs overflow-hidden hover:shadow-md transition-all cursor-pointer">
+                                        <div class="font-semibold text-secondary line-clamp-2 leading-tight">Hội nghị
+                                            triển khai kế hoạch tháng 9</div>
+                                        <div class="text-on-surface-variant mt-1 flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-[12px]">groups</span> Hội trường
+                                            lớn
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Wednesday -->
+                            <div
+                                class="border-r border-outline-variant flex flex-col relative bg-secondary-container/10">
+                                <div
+                                    class="h-12 border-b border-outline-variant flex flex-col items-center justify-center bg-[#F9FAFB] relative">
+                                    <span class="text-xs text-primary uppercase font-bold">T4</span>
+                                    <span class="font-headline-sm text-headline-sm text-primary">13</span>
+                                    <span class="absolute bottom-1 w-8 h-1 bg-primary rounded-full"></span>
+                                </div>
+                                <div class="flex-1 relative">
+                                    <!-- Current Time Indicator Line -->
+                                    <div
+                                        class="absolute w-full border-t-2 border-primary top-[10rem] z-10 flex items-center">
+                                        <span class="absolute -left-1.5 w-3 h-3 bg-primary rounded-full"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Thursday -->
+                            <div class="border-r border-outline-variant flex flex-col relative">
+                                <div
+                                    class="h-12 border-b border-outline-variant flex flex-col items-center justify-center bg-[#F9FAFB]">
+                                    <span class="text-xs text-on-surface-variant uppercase font-semibold">T5</span>
+                                    <span class="font-headline-sm text-headline-sm">14</span>
+                                </div>
+                                <div class="flex-1 relative"></div>
+                            </div>
+                            <!-- Friday -->
+                            <div class="border-r border-outline-variant flex flex-col relative">
+                                <div
+                                    class="h-12 border-b border-outline-variant flex flex-col items-center justify-center bg-[#F9FAFB]">
+                                    <span class="text-xs text-on-surface-variant uppercase font-semibold">T6</span>
+                                    <span class="font-headline-sm text-headline-sm">15</span>
+                                </div>
+                                <div class="flex-1 relative"></div>
+                            </div>
+                            <!-- Saturday -->
+                            <div class="border-r border-outline-variant flex flex-col relative bg-surface-variant/30">
+                                <div
+                                    class="h-12 border-b border-outline-variant flex flex-col items-center justify-center bg-surface-variant/50">
+                                    <span class="text-xs text-on-surface-variant uppercase font-semibold">T7</span>
+                                    <span class="font-headline-sm text-headline-sm text-on-surface-variant">16</span>
+                                </div>
+                                <div class="flex-1 relative"></div>
+                            </div>
+                            <!-- Sunday -->
+                            <div class="flex flex-col relative bg-surface-variant/30">
+                                <div
+                                    class="h-12 border-b border-outline-variant flex flex-col items-center justify-center bg-surface-variant/50">
+                                    <span class="text-xs text-error uppercase font-semibold">CN</span>
+                                    <span class="font-headline-sm text-headline-sm text-error">17</span>
+                                </div>
+                                <div class="flex-1 relative"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Event Detail Drawer (Overlay) -->
+    <div class="fixed inset-y-0 right-0 w-[400px] max-w-full bg-surface shadow-[-4px_0_24px_rgba(0,0,0,0.1)] border-l border-outline-variant transform translate-x-full transition-transform duration-300 z-50 flex flex-col"
+        id="event-drawer">
+        <!-- Drawer Header -->
+        <div class="p-4 border-b border-outline-variant flex justify-between items-start bg-primary text-on-primary">
+            <div>
+                <div class="flex gap-2 items-center mb-1">
+                    <span
+                        class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/20 border border-white/30 text-white">Lịch
+                        Lãnh Đạo</span>
+                    <span class="flex items-center gap-1 text-[11px] text-white/90"><span
+                            class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span> Đã xác nhận</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold mt-1 leading-tight">Họp giao ban UBND Thường kỳ
+                    Tháng 9</h3>
+            </div>
+            <button
+                class="text-on-primary/80 hover:text-on-primary p-1 rounded-full hover:bg-white/10 transition-colors"
+                onclick="document.getElementById('event-drawer').classList.add('translate-x-full');">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <!-- Drawer Content -->
+        <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
+            <!-- Time & Location -->
+            <div
+                class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-3 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary mt-0.5">event</span>
+                    <div>
+                        <div class="font-title-lg text-title-lg text-on-surface">Thứ 2, 11 Tháng 9</div>
+                        <div class="text-on-surface-variant mt-0.5">08:00 - 09:30 (1 tiếng rưỡi)</div>
+                    </div>
+                </div>
+                <div class="h-px bg-outline-variant/50 w-full my-1"></div>
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-tertiary-container mt-0.5">location_on</span>
+                    <div>
+                        <div class="font-title-lg text-title-lg text-on-surface">Phòng họp số 1</div>
+                        <div class="text-sm text-on-surface-variant mt-0.5">Tầng 2, Tòa nhà hành chính A</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Participants -->
+            <div>
+                <h4 class="font-label-md text-label-md uppercase text-on-surface-variant mb-3 font-semibold">Thành phần
+                    tham dự</h4>
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-primary font-bold border border-outline-variant">
+                            CT</div>
+                        <div class="flex-1">
+                            <div class="font-medium text-on-surface text-sm">Chủ tịch UBND</div>
+                            <div class="text-xs text-on-surface-variant">Chủ trì</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-secondary border border-outline-variant">
+                            PCT</div>
+                        <div class="flex-1">
+                            <div class="font-medium text-on-surface text-sm">Phó Chủ tịch Phụ trách Kinh tế</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-tertiary border border-outline-variant">
+                            VP</div>
+                        <div class="flex-1">
+                            <div class="font-medium text-on-surface text-sm">Chánh Văn phòng</div>
+                            <div class="text-xs text-on-surface-variant">Thư ký</div>
+                        </div>
+                    </div>
+                    <div class="text-sm text-primary cursor-pointer hover:underline pl-11 font-medium">+ Xem thêm 5
+                        thành viên khác</div>
+                </div>
+            </div>
+            <!-- Summary / Notes -->
+            <div>
+                <h4
+                    class="font-label-md text-label-md uppercase text-on-surface-variant mb-2 font-semibold flex items-center gap-2">
+                    Nội dung cuộc họp</h4>
+                <div class="bg-[#F9FAFB] p-3 rounded border border-outline-variant text-sm text-on-surface">
+                    <ul class="list-disc pl-4 flex flex-col gap-1.5">
+                        <li>Đánh giá tình hình KTXH tháng 8/2023.</li>
+                        <li>Triển khai nhiệm vụ trọng tâm tháng 9.</li>
+                        <li>Báo cáo tiến độ giải phóng mặt bằng dự án đường giao thông nông thôn N2.</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Attachments -->
+            <div>
+                <h4 class="font-label-md text-label-md uppercase text-on-surface-variant mb-2 font-semibold">Tài liệu
+                    đính kèm</h4>
+                <div class="flex flex-col gap-2">
+                    <div
+                        class="flex items-center gap-3 p-2 border border-outline-variant rounded hover:bg-surface-variant transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-error">picture_as_pdf</span>
+                        <div class="flex-1 overflow-hidden">
+                            <div class="text-sm font-medium text-on-surface truncate">Bao_cao_KTXH_Thang8.pdf</div>
+                            <div class="text-xs text-on-surface-variant">2.4 MB</div>
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant hover:text-primary">download</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-3 p-2 border border-outline-variant rounded hover:bg-surface-variant transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-tertiary-container">description</span>
+                        <div class="flex-1 overflow-hidden">
+                            <div class="text-sm font-medium text-on-surface truncate">Ke_hoach_Thang9_Draft.docx</div>
+                            <div class="text-xs text-on-surface-variant">1.1 MB</div>
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant hover:text-primary">download</span>
+                    </div>
+                </div>
+            </div>
+            <!-- AI Insight Widget -->
+            <div class="bg-[#F0F7FF] rounded-lg border border-[#bed9ff] p-3 flex gap-3 mt-2">
+                <span class="material-symbols-outlined text-primary">auto_awesome</span>
+                <div>
+                    <span class="text-sm font-semibold text-on-surface block mb-1">Gợi ý từ Trợ lý AI</span>
+                    <p class="text-xs text-on-surface-variant">Có sự trùng lặp với lịch "Kiểm tra dự án N2" dự kiến vào
+                        chiều cùng ngày. Đề xuất gộp nội dung báo cáo tiến độ vào cuộc họp này để tiết kiệm thời gian.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Drawer Footer Actions -->
+        <div class="p-4 border-t border-outline-variant flex justify-end gap-3 bg-surface-container-lowest">
+            <button
+                class="px-4 py-2 border border-outline-variant text-on-surface rounded font-label-md text-label-md hover:bg-surface-variant transition-colors">Sửa</button>
+            <button
+                class="px-4 py-2 bg-primary text-on-primary rounded font-label-md text-label-md font-semibold hover:bg-primary-container shadow-sm transition-colors">Xác
+                nhận tham gia</button>
+        </div>
+    </div>
+</body>
+
+</html>
